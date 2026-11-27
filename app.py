@@ -1,7 +1,8 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
 
+# Existing API route
 @app.route('/api')
 def api():
     return jsonify({
@@ -10,5 +11,12 @@ def api():
         "status": "success"
     })
 
+# New To-Do frontend route
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+
 if __name__ == '__main__':
     app.run(debug=True)
+    
